@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning HTML &amp; CSS — Sanctuaire du Code avec Maître Bodhi</title>
+  <meta name="description" content="Apprends le HTML et le CSS en bâtissant un véritable sanctuaire web multi-pages pas à pas avec Maître Bodhi.">
+  
+  <!-- Typographie moderne : Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css?v=4.5">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.svg">
+  <link rel="apple-touch-icon" href="assets/characters/bodhi_neutral.png">
+</head>
+<body>
+
+  <!-- =========================================================================
+       BARRE SUPÉRIEURE (HEADER PROPRE ET ÉPURÉ SANS ÉMOJI)
+       ========================================================================= -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-wrapper">
+        <div class="brand-symbol">&lt;/&gt;</div>
+        <span class="brand-title">Learning HTML &amp; CSS</span>
+      </div>
+    </div>
+
+    <!-- CONTRÔLES ÉPURÉS (THÈME, SON ET EXPORT) -->
+    <div class="header-right">
+      <button id="export-project-btn" class="header-control-btn" title="Télécharger ton Sanctuaire (.ZIP complet)">
+        <span>Exporter</span>
+      </button>
+      <button id="theme-toggle" class="header-control-btn" title="Changer le thème">
+        <span id="theme-icon-text">Thème clair</span>
+      </button>
+      <button id="sound-toggle" class="header-control-btn" title="Activer ou couper le son">
+        <span id="sound-icon-text">Son activé</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       ESPACE DE TRAVAIL PLEIN ÉCRAN : ÉDITEUR MULTI-FICHIERS ET RENDU EN DIRECT
+       ========================================================================= -->
+  <main class="workspace-fullscreen" id="workspace-main">
+
+    <!-- COLONNE GAUCHE : ÉDITEUR DE CODE STYLE VS CODE -->
+    <section class="editor-section" id="editor-section">
+      <div class="editor-toolbar">
+        <div class="code-tabs-wrapper">
+          <div class="code-tabs" id="project-file-tabs">
+            <!-- Rendu dynamique des onglets créés par le joueur -->
+          </div>
+          <button id="create-file-btn" class="create-file-btn" title="Créer un nouveau fichier (.html ou .css)">
+            + Nouveau fichier
+          </button>
+        </div>
+        <div class="editor-actions">
+          <button id="format-code-btn" class="clean-btn" title="Réaligner et indenter le code proprement (Alt+Shift+F)">
+            Formater
+          </button>
+          <button id="search-code-btn" class="clean-btn" title="Rechercher dans le code (Ctrl+F)">
+            Rechercher
+          </button>
+          <button id="copy-code-btn" class="clean-btn" title="Copier tout le code du fichier actuel">
+            Copier
+          </button>
+          <button id="reset-code-btn" class="clean-btn" title="Restaurer le modèle de cette étape si tu es bloqué">
+            Modèle initial
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-body">
+        <div id="editor-container" class="code-editor-wrapper">
+          <div id="editor-search-widget" class="editor-search-widget hidden">
+            <input type="text" id="editor-search-input" placeholder="Rechercher... (Entrée = suivant)" spellcheck="false">
+            <span id="editor-search-count" class="editor-search-count">0/0</span>
+            <button id="editor-search-prev" class="editor-search-btn" title="Précédent (Shift+Entrée)">↑</button>
+            <button id="editor-search-next" class="editor-search-btn" title="Suivant (Entrée)">↓</button>
+            <button id="editor-search-close" class="editor-search-btn" title="Fermer (Échap)">✕</button>
+          </div>
+          <div id="editor-line-numbers" class="line-numbers-gutter"></div>
+          <div class="editor-code-container">
+            <pre id="editor-highlight" class="code-highlight" aria-hidden="true"><code id="editor-highlight-code"></code></pre>
+            <textarea id="editor-textarea" class="code-textarea" spellcheck="false" placeholder="<!-- Rédige le balisage HTML ici... -->"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="editor-status-bar" class="editor-status-bar">
+        <div id="editor-diagnostic" class="editor-diagnostic-valid" title="État syntaxique du fichier">
+          <span>✓ Code valide</span>
+        </div>
+        <div class="status-right">
+          <span id="editor-cursor-pos">Ln 1, Col 1</span>
+          <span class="status-sep">•</span>
+          <span id="editor-file-badge">index.html</span>
+          <span class="status-sep">•</span>
+          <span>Espaces: 2</span>
+          <span class="status-sep">•</span>
+          <span id="editor-encoding">UTF-8</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- POIGNÉE DRAGGABLE DE SÉPARATION (REDIMENSIONNEMENT ÉDITEUR / APERÇU) -->
+    <div id="split-resizer" class="split-resizer" title="Glisser pour ajuster la largeur de l'éditeur et de l'aperçu"></div>
+
+    <!-- COLONNE DROITE : RENDU EN DIRECT DU SITE MULTI-PAGES -->
+    <section class="preview-section" id="preview-section">
+      <div class="preview-toolbar">
+        <div class="preview-route-indicator">
+          <span class="preview-title">Rendu en Direct</span>
+          <span class="preview-route-pill" id="preview-active-page-name">index.html</span>
+        </div>
+        <div class="viewport-switcher">
+          <button class="viewport-btn active" data-viewport="desktop">Bureau</button>
+          <button class="viewport-btn" data-viewport="tablet">Tablette</button>
+          <button class="viewport-btn" data-viewport="mobile">Mobile</button>
+        </div>
+        <button id="reload-preview-btn" class="clean-btn" title="Actualiser le rendu">
+          Actualiser
+        </button>
+      </div>
+
+      <div class="preview-stage">
+        <div id="preview-wrapper" class="preview-wrapper viewport-desktop">
+          <!-- Barre d'onglets et adresse simulant un vrai navigateur pour visualiser <title> -->
+          <div class="preview-browser-chrome">
+            <div class="browser-tab-bar">
+              <div class="browser-tab active">
+                <svg class="browser-tab-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span class="browser-tab-title" id="preview-browser-tab-title">index.html</span>
+              </div>
+            </div>
+            <div class="browser-address-bar">
+              <svg class="browser-address-lock" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span class="browser-address-url" id="preview-browser-url">https://sanctuaire.web/index.html</span>
+            </div>
+          </div>
+          <iframe id="preview-iframe" class="preview-iframe" title="Rendu en direct du Sanctuaire" sandbox="allow-scripts allow-modals"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       WIDGET FLOTTANT EN BAS À DROITE : MAÎTRE BODHI (STYLE SLIME RANCHER)
+       ========================================================================= -->
+  <aside id="bodhi-widget" class="bodhi-widget-container">
+
+    <!-- BUSTE DE MAÎTRE BODHI (STYLE VISUAL NOVEL & REDIMENSIONNABLE) -->
+    <div class="bodhi-avatar-wrapper" id="bodhi-avatar-wrapper">
+      <div class="bodhi-avatar-controls" id="bodhi-avatar-controls">
+        <button id="bodhi-avatar-zoom-out" class="bodhi-avatar-zoom-btn" title="Réduire l'avatar">−</button>
+        <button id="bodhi-avatar-zoom-reset" class="bodhi-avatar-zoom-btn" title="Taille par défaut">↺</button>
+        <button id="bodhi-avatar-zoom-in" class="bodhi-avatar-zoom-btn" title="Agrandir l'avatar">+</button>
+      </div>
+      <div id="bodhi-avatar-resizer" class="bodhi-avatar-resizer" title="Glisser vers le haut pour agrandir l'avatar à volonté"></div>
+      <div id="bodhi-bust" class="bodhi-bust">
+        <img src="assets/characters/bodhi_neutral.png" alt="Maître Bodhi" class="bodhi-avatar-img">
+      </div>
+    </div>
+
+    <!-- BOÎTE DE DIALOGUE CRÈME ÉLÉGANTE (INSPIRÉE DE SLIME RANCHER) -->
+    <div class="bodhi-dialogue-card" id="bodhi-dialogue-card">
+      <!-- POIGNÉES DE REDIMENSIONNEMENT FLUIDES MULTI-AXES -->
+      <div id="bodhi-resize-handle" class="bodhi-resize-handle" title="Glisser pour redimensionner la boîte de dialogue (Double-clic pour réinitialiser)"></div>
+      <div id="bodhi-resize-top" class="bodhi-resize-edge-top" title="Glisser pour ajuster la hauteur (Double-clic pour réinitialiser)"></div>
+      <div id="bodhi-resize-left" class="bodhi-resize-edge-left" title="Glisser pour ajuster la largeur (Double-clic pour réinitialiser)"></div>
+
+      <div class="bodhi-card-header">
+        <!-- BADGE PILULE BLEU SLIME RANCHER -->
+        <span id="bodhi-name-badge" class="bodhi-name-badge">MAÎTRE BODHI</span>
+        <div class="bodhi-header-right">
+          <button id="bodhi-size-btn" class="bodhi-icon-btn" title="Changer la taille">A+</button>
+          <button id="bodhi-minimize-btn" class="bodhi-icon-btn" title="Réduire ou déployer le dialogue">—</button>
+        </div>
+      </div>
+
+      <!-- DISCOURS ET OBJECTIFS D'ÉTAPE -->
+      <div id="bodhi-speech-container" class="bodhi-speech-container">
+        <!-- Rendu dynamique -->
+      </div>
+
+      <!-- TIROIR DES QUESTIONS INTERACTIVES (MYSTÈRE & TECHNIQUE) -->
+      <div id="bodhi-qa-drawer" class="bodhi-qa-drawer hidden">
+        <div class="qa-drawer-header">
+          <span class="qa-drawer-title">Interroger Maître Bodhi</span>
+          <button id="close-qa-btn" class="qa-close-btn">Fermer</button>
+        </div>
+        <div id="qa-questions-list" class="qa-questions-list"></div>
+      </div>
+
+      <!-- POPOVER DU GLOSSAIRE VIVANT DE BODHI (EXPLICATION IMMÉDIATE AU CLIC SUR UN MOT) -->
+      <div id="glossary-popover" class="glossary-popover hidden" aria-hidden="true">
+        <div class="glossary-popover-header">
+          <span class="glossary-popover-badge" id="glossary-popover-badge">HTML & Sémantique</span>
+          <button id="close-glossary-btn" class="glossary-close-btn" title="Fermer la définition">&times;</button>
+        </div>
+        <div class="glossary-popover-body">
+          <h4 id="glossary-popover-title" class="glossary-popover-title">Balise</h4>
+          <p id="glossary-popover-desc" class="glossary-popover-desc">Définition...</p>
+          <div id="glossary-popover-code-box" class="glossary-code-box">
+            <pre><code id="glossary-popover-code"></code></pre>
+          </div>
+          <div class="glossary-popover-tip">
+            <span class="glossary-tip-label">Conseil de Bodhi :</span>
+            <p id="glossary-popover-tip-text"></p>
+          </div>
+        </div>
+        <div class="glossary-popover-footer">
+          <button id="glossary-view-grimoire-btn" class="btn-glossary-grimoire">Consulter dans l'Internet</button>
+        </div>
+      </div>
+
+      <div class="bodhi-card-actions">
+        <button id="bodhi-validate-btn" class="btn-bodhi-primary">
+          Vérifier mon code
+        </button>
+        <button id="bodhi-hint-btn" class="btn-bodhi-secondary">
+          Conseil secret
+        </button>
+        <button id="bodhi-ask-btn" class="btn-bodhi-secondary">
+          Poser une question
+        </button>
+        <button id="bodhi-grimoire-btn" class="btn-bodhi-secondary" title="Consulter l'aide-mémoire et les syntaxes HTML/CSS">
+          Aide-mémoire
+        </button>
+      </div>
+
+      <div class="bodhi-card-footer">
+        <button id="bodhi-prev-btn" class="btn-nav-step">Précédent</button>
+        <button id="bodhi-next-btn" class="btn-nav-step" disabled>Suivant</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- =========================================================================
+       MODALE DE CRÉATION DE NOUVEAU FICHIER (INDEX.HTML, STYLE.CSS, ETC.)
+       ========================================================================= -->
+  <div id="create-file-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Créer un nouveau fichier</h3>
+        <button id="close-create-file-btn" class="close-modal-btn">Fermer</button>
+      </div>
+      <div class="modal-body">
+        <p class="create-file-desc">Donne un nom à ton fichier avec son extension (ex: <code>index.html</code> ou <code>style.css</code>) :</p>
+        <input type="text" id="new-file-input" class="search-input" placeholder="ex: index.html" autocomplete="off" spellcheck="false">
+        <div class="create-file-actions">
+          <button id="confirm-create-file-btn" class="btn-modal-confirm">Créer le fichier</button>
+          <button id="cancel-create-file-btn" class="btn-modal-cancel">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CINÉMATIQUE D'INTRO AVEC MAÎTRE BODHI (UNIQUEMENT AU PREMIER LANCEMENT)
+       ========================================================================= -->
+  <div id="cinematic-container" class="cinematic-overlay hidden">
+    <div class="cinematic-banner">
+      <span class="cinematic-badge">Le Sanctuaire du Web</span>
+    </div>
+
+    <div class="cinematic-screen">
+      <div class="cinematic-bodhi-avatar">
+        <img src="assets/characters/bodhi_neutral.jpg" alt="Maître Bodhi" class="cinematic-portrait-img">
+      </div>
+      <h1 class="cinematic-quote">La Structure... Le Style... La Réactivité...</h1>
+      <p class="cinematic-sub">Au cœur de l'ère numérique, les anciens sanctuaires du Web avaient sombré dans l'oubli...</p>
+    </div>
+
+    <div class="cinematic-footer">
+      <div class="cinematic-progress-bar-bg">
+        <div class="cinematic-progress-bar"></div>
+      </div>
+      <div class="cinematic-actions">
+        <button id="cinematic-skip-btn" class="btn-ghost-skip">Passer l'introduction</button>
+        <button id="cinematic-next-btn" class="btn-gold">Suivant</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODALE : L'INTERNET DE MAÎTRE BODHI (ENCYCLOPÉDIE & CHRONIQUES DU WEB)
+       ========================================================================= -->
+  <div id="cheatsheet-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-xl internet-modal-card">
+      <div class="modal-header internet-header">
+        <div class="internet-title-group">
+          <div class="internet-browser-dots">
+            <span class="browser-dot dot-red"></span>
+            <span class="browser-dot dot-yellow"></span>
+            <span class="browser-dot dot-green"></span>
+          </div>
+          <h3>Aide-mémoire &amp; Syntaxes du Web</h3>
+          <span class="internet-url-badge">https://sanctuaire.web/aide-memoire</span>
+        </div>
+        <button id="close-cheatsheet-btn" class="close-modal-btn">Fermer</button>
+      </div>
+
+      <!-- Contenu : Fiches de syntaxe HTML & CSS (181 fiches) -->
+      <div id="internet-tab-encyclopedia" class="internet-tab-pane active" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+        <div class="internet-toolbar">
+          <div class="sidebar-search-box internet-search-box">
+            <input type="text" id="cheatsheet-search" class="search-input" placeholder="Rechercher une balise, propriété ou règle (ex: flex, grid, border, padding, input, nav)...">
+            <span id="cheatsheet-counter" class="internet-counter-badge">181 fiches</span>
+          </div>
+          <div class="internet-category-pills" id="internet-category-pills">
+            <!-- Rendu dynamique des filtres de catégories -->
+          </div>
+        </div>
+        <div id="cheatsheet-content" class="modal-body internet-body">
+          <!-- Rendu dynamique des fiches -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODALE : CODES SECRETS & TÉLÉPORTATION D'HISTOIRE
+       ========================================================================= -->
+  <div id="secret-codes-modal" class="modal-backdrop hidden">
+    <div class="modal-card secret-modal-card">
+      <div class="modal-header secret-header">
+        <div class="secret-title-group">
+          <span class="secret-vault-icon">ARCHIVES CLASSIFIÉES</span>
+          <h3>Codes Secrets &amp; Sauts d'Histoire</h3>
+        </div>
+        <button id="close-secrets-btn" class="close-modal-btn">Fermer</button>
+      </div>
+      <div class="modal-body secret-modal-body">
+        <p class="secret-modal-subtitle">
+          Saisis un code secret d'Architecte pour naviguer instantanément vers n'importe quel chapitre, incident ou événement clé de l'histoire :
+        </p>
+        <div class="secret-input-wrapper">
+          <input type="text" id="secret-code-input" class="secret-code-input" placeholder="Entre un code d'Architecte..." autocomplete="off">
+          <button id="submit-secret-code-btn" class="btn-primary">Activer</button>
+        </div>
+        <div id="secret-code-feedback" class="secret-code-feedback"></div>
+
+        <div class="secret-endings-grid">
+          <div class="secret-ending-card card-phare" data-ending="phare">
+            <div class="secret-card-top">
+              <span class="ending-pill pill-phare">Fin 1</span>
+              <h4>Le Phare Universel</h4>
+            </div>
+            <p class="secret-desc">L'Âme Ouverte &amp; Altruiste. Le faisceau qui relie tous les voyageurs du Web.</p>
+            <span class="secret-code-label">Code : <strong>PHARE</strong></span>
+            <button type="button" class="btn-ghost-skip btn-ending-trigger" data-ending="phare">Déclencher</button>
+          </div>
+
+          <div class="secret-ending-card card-gardien" data-ending="gardien">
+            <div class="secret-card-top">
+              <span class="ending-pill pill-gardien">Fin 2</span>
+              <h4>Le Sanctuaire Éternel</h4>
+            </div>
+            <p class="secret-desc">L'Artisan Puriste. Un temple de marbre pur taillé dans le respect absolu des standards.</p>
+            <span class="secret-code-label">Code : <strong>GARDIEN</strong></span>
+            <button type="button" class="btn-ghost-skip btn-ending-trigger" data-ending="gardien">Déclencher</button>
+          </div>
+
+          <div class="secret-ending-card card-rebelle" data-ending="rebelle">
+            <div class="secret-card-top">
+              <span class="ending-pill pill-rebelle">Fin 3</span>
+              <h4>Le Grand Bazar Étoilé</h4>
+            </div>
+            <p class="secret-desc">L'Esprit Sauvage &amp; Joyeux. L'énergie festive, rebelle et vivante de la liberté numérique.</p>
+            <span class="secret-code-label">Code : <strong>REBELLE</strong></span>
+            <button type="button" class="btn-ghost-skip btn-ending-trigger" data-ending="rebelle">Déclencher</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="toast"></div>
+
+  <!-- APPLICATION PRINCIPALE (AVEC GESTION DU CACHE NAVIGATEUR) -->
+  <script type="module" src="js/app.js?v=4.5"></script>
+</body>
+</html>
